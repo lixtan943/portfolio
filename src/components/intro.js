@@ -54,19 +54,20 @@ const SkillBar = ({ name, level, category, index }) => {
 
   return (
     <motion.div
+      ref={ref}
       initial={{ opacity: 0, y: -18 }}
       animate={sectionInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -18 }}
       transition={{ delay: index * 0.04, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       className="group"
     >
-      <div className="flex items-center justify-between mb-1.5">
-        <div className="flex items-center gap-2">
+      <div className="flex items-center justify-between gap-2 mb-1.5">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
           <span className="font-mono text-xs text-snow">{name}</span>
           <span className="font-mono text-[9px] text-fog/50 tracking-widest border border-fog/15 px-1.5 py-0.5">
             {category}
           </span>
         </div>
-        <span className="font-mono text-xs text-amber-glow">{level}%</span>
+        <span className="font-mono text-xs text-amber-glow shrink-0">{level}%</span>
       </div>
       <div className="h-px bg-graphite relative overflow-hidden">
         <div
@@ -164,7 +165,7 @@ const Intro = () => {
 
             <div className="space-y-5">
               {skills.map((skill, i) => (
-                <SkillBar key={skill.name} {...skill} index={i} sectionInView={inView} />
+                <SkillBar key={skill.name} {...skill} index={i} />
               ))}
             </div>
 
