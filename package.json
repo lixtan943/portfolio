@@ -2,7 +2,6 @@
   "name": "my-portfolio",
   "version": "0.1.0",
   "private": true,
-  "proxy": "http://localhost:5000",
   "dependencies": {
     "@fontsource/dm-sans": "^5.2.8",
     "@netlify/blobs": "^11.1.12",

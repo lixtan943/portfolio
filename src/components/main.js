@@ -200,9 +200,9 @@ const Main = () => {
               style={{ fontSize: 'clamp(3rem, 7vw, 6.5rem)' }}
             >
               <span className="text-snow">Hi, </span>
-              <span className="text-amber-glow glow-amber">I'm</span>
+              <span className="text-snow">I'm</span>
               <br />
-              <span className="text-snow">Melvin</span>
+              <span className="text-snow glow-amber">Melvin</span>
               <span className="text-amber-glow glow-amber">.</span>
             </motion.h1>
 

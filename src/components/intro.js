@@ -115,11 +115,11 @@ const Intro = () => {
               className="font-orbitron font-bold text-snow mb-8 leading-tight"
               style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)' }}
             >
-              DRIVEN BY DATA.
+              DRIVEN BY <span className="glow-amber">DATA</span>.
               <br />
-              <span className="text-amber-glow glow-amber">FUELED BY</span>
+              FUELED BY
               <br />
-              CURIOSITY.
+              <span className="glow-amber">CURIOSITY</span>.
             </motion.h2>
 
             <motion.div variants={item} className="space-y-5 text-fog leading-relaxed text-base">
