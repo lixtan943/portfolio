@@ -113,7 +113,7 @@ const Navigation = () => {
   // Landing on the home page with a #section (or after clicking the logo): scroll there
   useEffect(() => {
     if (location.pathname !== '/') return undefined;
-    const id = location.hash.slice(1);
+    const id = location.state?.targetId || location.hash.slice(1);
     if (!id && !location.state?.top) return undefined;
 
     const timer = setTimeout(() => {
@@ -133,6 +133,7 @@ const Navigation = () => {
       } else {
         window.scrollTo({ top, behavior: 'smooth' });
       }
+      if (location.hash) window.history.replaceState(null, '', '/');
     }, 80);
     return () => clearTimeout(timer);
   }, [location]);
@@ -141,7 +142,7 @@ const Navigation = () => {
   const goTo = (e, id) => {
     e.preventDefault();
     const jump = location.pathname !== '/';
-    if (id) navigate({ pathname: '/', hash: `#${id}` }, { state: { jump } });
+    if (id) navigate('/', { state: { targetId: id, jump } });
     else navigate('/', { state: { top: true, jump } });
   };
 
