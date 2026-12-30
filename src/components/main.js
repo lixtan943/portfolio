@@ -256,7 +256,7 @@ const Main = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={vp}
             transition={{ duration: 1, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="relative block self-stretch h-[420px] sm:h-[480px] lg:h-auto"
+            className="relative hidden lg:block self-stretch h-[420px] sm:h-[480px] lg:h-auto"
           >
             <div className="absolute inset-0 border border-amber-glow/15">
               <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-amber-glow" />
@@ -287,7 +287,7 @@ const Main = () => {
           className="border-t border-b border-fog/10 bg-carbon/50 backdrop-blur-sm mt-12"
         >
           <div className="max-w-7xl mx-auto px-6 lg:px-12">
-            <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-fog/10">
+            <div className="grid grid-cols-2 md:grid-cols-4 md:divide-x divide-fog/10">
               {stats.map(({ label, value }, i) => (
                 <motion.div
                   key={label}
